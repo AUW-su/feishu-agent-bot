@@ -17,6 +17,8 @@ function escapeMd(text = '') {
 export function buildAnswerCard({ question, answer, createdAt }) {
   return {
     schema: '2.0',
+    // update_multi: true 表示共享卡片，patch 更新后对所有接收者可见
+    config: { update_multi: true },
     header: {
       title: { tag: 'plain_text', content: '🤖 AI 回答' },
       subtitle: createdAt ? { tag: 'plain_text', content: createdAt } : undefined,
