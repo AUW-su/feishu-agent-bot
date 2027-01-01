@@ -1,9 +1,8 @@
 // 结构化日志：pino JSON 输出，支持按上下文绑定子日志
 import pino from 'pino';
-import { config } from './config.js';
 
 export const logger = pino({
-  level: config.logLevel,
+  level: process.env.LOG_LEVEL || 'info',
   base: { app: 'feishu-agent-bot' },
   timestamp: pino.stdTimeFunctions.isoTime,
 });

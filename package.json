@@ -6,7 +6,11 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file=.env src/bot.js",
-    "ingest:knowledge": "node --env-file=.env scripts/ingest-knowledge.mjs"
+    "ingest:knowledge": "node --env-file=.env scripts/ingest-knowledge.mjs",
+    "test:unit": "node --test --env-file=tests/.env.test tests/unit/*.test.js",
+    "test:integration": "node --test --env-file=.env tests/integration/*.test.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "eval": "node --env-file=.env eval/run-eval.mjs"
   },
   "keywords": [
     "feishu",

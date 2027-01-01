@@ -1,0 +1,13 @@
+{"question": "托福、雅思这类出国考试有什么课程", "expectedDocs": ["课程体系"], "mustContain": ["托福", "雅思"], "mustNotContain": ["打折", "保过"], "topic": "出国考试"}
+{"question": "GRE 和 GMAT 分别适合什么方向", "expectedDocs": ["课程体系"], "mustContain": ["GRE", "GMAT"], "mustNotContain": [], "topic": "出国考试"}
+{"question": "考研英语和四六级有没有班", "expectedDocs": ["课程体系"], "mustContain": ["考研", "四六级"], "mustNotContain": [], "topic": "国内升学"}
+{"question": "少儿英语是怎么分班的", "expectedDocs": ["课程体系"], "mustContain": ["少儿"], "mustNotContain": [], "topic": "青少英语"}
+{"question": "怎么报名缴费，支持哪些支付方式", "expectedDocs": ["报名与缴费"], "mustContain": ["报名", "缴费"], "mustNotContain": [], "topic": "报名缴费"}
+{"question": "缴完费怎么开发票", "expectedDocs": ["报名与缴费"], "mustContain": ["发票"], "mustNotContain": [], "topic": "报名缴费"}
+{"question": "想退费要怎么办理", "expectedDocs": ["退费与转班"], "mustContain": ["退费"], "mustNotContain": ["全额退款保证"], "topic": "退费转班"}
+{"question": "开班前想换个班型可以吗", "expectedDocs": ["退费与转班"], "mustContain": ["转班"], "mustNotContain": [], "topic": "退费转班"}
+{"question": "一对一和小班课有什么区别", "expectedDocs": ["师资与班型"], "mustContain": ["一对一", "小班"], "mustNotContain": [], "topic": "班型"}
+{"question": "直播课和录播课怎么选", "expectedDocs": ["师资与班型"], "mustContain": ["直播", "录播"], "mustNotContain": [], "topic": "班型"}
+{"question": "上网课需要准备什么设备", "expectedDocs": ["常见问题"], "mustContain": ["设备"], "mustNotContain": [], "topic": "上课准备"}
+{"question": "直播课的回放可以看多久", "expectedDocs": ["常见问题"], "mustContain": ["回放"], "mustNotContain": [], "topic": "回放"}
+{"question": "临时有事请假缺课了怎么办", "expectedDocs": ["常见问题"], "mustContain": ["请假", "缺课"], "mustNotContain": [], "topic": "请假"}
