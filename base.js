@@ -15,7 +15,8 @@ export async function saveConversation(client, record) {
   }
 
   const resp = await client.bitable.appTableRecord.create({
-    params: { app_token: APP_TOKEN, table_id: TABLE_ID },
+    // URL 路径占位符 :app_token / :table_id 必须放 path，不能放 params（params 是 query string）
+    path: { app_token: APP_TOKEN, table_id: TABLE_ID },
     data: {
       fields: {
         问题: record.question,
