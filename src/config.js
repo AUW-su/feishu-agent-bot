@@ -45,9 +45,10 @@ export const config = {
     historyLimit: intEnv('HISTORY_LIMIT', 6),
     chunkSize: intEnv('CHUNK_SIZE', 300),
     chunkOverlap: intEnv('CHUNK_OVERLAP', 50),
-    minScore: Number.isFinite(Number.parseFloat(process.env.RAG_MIN_SCORE || '0'))
-      ? Number.parseFloat(process.env.RAG_MIN_SCORE)
-      : 0,
+    minScore: (() => {
+      const ms = Number.parseFloat(process.env.RAG_MIN_SCORE || '0');
+      return Number.isFinite(ms) ? ms : 0;
+    })(),
   },
   logLevel: process.env.LOG_LEVEL || 'info',
 };
