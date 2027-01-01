@@ -133,33 +133,50 @@ const eventDispatcher = new Lark.EventDispatcher({}).register({
       };
     }
 
-    // 点「换一个回答」：重新调用模型，返回新卡片直接更新原消息卡片
+    // 点「换一个回答」：卡片回调必须在 3s 内响应，否则前端弹「目标回调服务超时未响应」。
+    // 调模型 + 落库耗时可能超过 3s，因此先秒回 toast，把重生成放到后台异步执行，
+    // 完成后再用 im.message.patch 接口把新卡片回写到原消息。
     if (action === 'retry') {
-      try {
-        const answer = await callLlm(question, { history: [] });
-        const card = buildAnswerCard({ question, answer, createdAt: nowText() });
+      const messageId = data?.context?.open_message_id ?? data?.context?.message_id ?? '';
+      const senderId = data?.operator?.open_id ?? '';
+      const chatId = data?.context?.open_chat_id ?? '';
 
-        // 换出来的新回答同样落库（失败不影响卡片更新）
-        const senderId = data?.operator?.open_id ?? '';
-        const chatId = data?.context?.open_chat_id ?? '';
+      // 后台异步执行，不阻塞回调响应
+      void (async () => {
         try {
-          await saveConversation(client, {
-            question,
-            answer,
-            senderId,
-            chatId,
-            createdAt: nowText(),
-          });
-        } catch (err) {
-          console.error('[Base 落库失败]', err);
-        }
+          const answer = await callLlm(question, { history: [] });
+          const card = buildAnswerCard({ question, answer, createdAt: nowText() });
 
-        // 卡片 2.0 回调更新原卡片：必须包裹在 { card: { type:'raw', data } } 里
-        return { card: { type: 'raw', data: card } };
-      } catch (err) {
-        console.error('[换一个失败]', err);
-        return { toast: { type: 'error', content: `生成失败：${err.message}` } };
-      }
+          // 新回答落库（失败不影响卡片更新）
+          try {
+            await saveConversation(client, {
+              question,
+              answer,
+              senderId,
+              chatId,
+              createdAt: nowText(),
+            });
+          } catch (err) {
+            console.error('[Base 落库失败]', err);
+          }
+
+          // patch 接口把新卡片回写到原消息（走独立 REST 调用，不在回调响应链路上）
+          if (messageId) {
+            await client.im.message.patch({
+              path: { message_id: messageId },
+              data: { content: JSON.stringify(card) },
+            });
+            console.log('[换一个] 卡片已更新', messageId);
+          } else {
+            console.warn('[换一个] 未取到 message_id，跳过 patch 更新；context=', JSON.stringify(data?.context));
+          }
+        } catch (err) {
+          console.error('[换一个失败]', err);
+        }
+      })();
+
+      // 先秒回 toast，保证 3s 内响应回调
+      return { toast: { type: 'info', content: '正在重新生成…' } };
     }
 
     return { toast: { type: 'info', content: '未知操作' } };
