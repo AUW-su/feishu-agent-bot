@@ -1,18 +1,10 @@
-// 消息卡片构造：把 AI 回答以卡片形式发出，卡片内按钮通过 callback 回传交互（card.action.trigger）
-
-/** 极简 Markdown 转义：避免用户输入破坏卡片排版 */
-function escapeMd(text = '') {
-  return String(text)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .trim();
-}
+// 消息卡片构造：AI 回答卡片 + 「有用 / 换一个」回调按钮
+import { escapeMd } from './cards-util.js';
 
 /**
- * 构造回答卡片
+ * 构造回答卡片（2.0 结构）
  * @param {{question:string, answer:string, createdAt?:string}} payload
- * @returns {object} 卡片 JSON（可直接作为 interactive 消息的 content）
+ * @returns {object} 可直接作为 interactive 消息 content 的卡片 JSON
  */
 export function buildAnswerCard({ question, answer, createdAt }) {
   return {
@@ -26,10 +18,7 @@ export function buildAnswerCard({ question, answer, createdAt }) {
     },
     body: {
       elements: [
-        {
-          tag: 'markdown',
-          content: `**你的问题：**\n${escapeMd(question)}`,
-        },
+        { tag: 'markdown', content: `**你的问题：**\n${escapeMd(question)}` },
         { tag: 'hr' },
         { tag: 'markdown', content: answer },
         {
@@ -45,9 +34,7 @@ export function buildAnswerCard({ question, answer, createdAt }) {
                   tag: 'button',
                   text: { tag: 'plain_text', content: '👍 有用' },
                   type: 'primary',
-                  behaviors: [
-                    { type: 'callback', value: { action: 'like', question, answer } },
-                  ],
+                  behaviors: [{ type: 'callback', value: { action: 'like', question, answer } }],
                 },
               ],
             },
@@ -60,9 +47,7 @@ export function buildAnswerCard({ question, answer, createdAt }) {
                   tag: 'button',
                   text: { tag: 'plain_text', content: '🔄 换一个回答' },
                   type: 'default',
-                  behaviors: [
-                    { type: 'callback', value: { action: 'retry', question } },
-                  ],
+                  behaviors: [{ type: 'callback', value: { action: 'retry', question } }],
                 },
               ],
             },

@@ -1,16 +1,27 @@
 {
   "name": "feishu-agent-bot",
-  "version": "1.0.0",
-  "description": "飞书机器人作为 Agent 入口的最小可运行 Demo",
-  "main": "bot.js",
+  "version": "2.0.0",
+  "description": "单租户飞书知识库问答 Agent：长连接接入、RAG 检索增强、PG/Redis 持久化、异步队列与容器化部署",
+  "main": "src/bot.js",
   "type": "module",
   "scripts": {
-    "start": "node --env-file=.env bot.js"
+    "start": "node --env-file=.env src/bot.js",
+    "ingest:knowledge": "node --env-file=.env scripts/ingest-knowledge.mjs"
   },
-  "keywords": [],
+  "keywords": [
+    "feishu",
+    "bot",
+    "agent",
+    "rag",
+    "llm"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@larksuiteoapi/node-sdk": "^1.79.0"
+    "@larksuiteoapi/node-sdk": "^1.79.0",
+    "bullmq": "^5.34.0",
+    "ioredis": "^5.4.2",
+    "pg": "^8.13.1",
+    "pino": "^9.5.0"
   }
 }
